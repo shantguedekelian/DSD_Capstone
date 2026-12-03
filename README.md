@@ -22,11 +22,11 @@ DSC 180 capstone (D42) with the City of San Diego Development Services Departmen
 │   ├── adu_project_types.ipynb   # Accela: PROJECT_TYPEs left after the ADU filter
 │   ├── adu_rounds_accela.ipynb   # Accela: ADU review rounds figure
 │   ├── 01_reviews_target.ipynb   # builds the review-cycles target table
-│   ├── reviews_eda.ipynb         # EDA on the reviews table; writes figures/01-06
+│   ├── reviews_eda.ipynb         # EDA on the reviews table; writes figures/reviews_*.png
 │   ├── basic_eda.ipynb           # EDA on 2025 approvals
 │   ├── eda_summary.ipynb         # short version of basic_eda
 │   └── comment_data.ipynb        # EDA on the legacy PTS review comments
-├── figures/                  # PNGs written by the notebooks (CSV outputs here are git-ignored)
+├── figures/                  # PNGs written by the notebooks 
 ├── presentations/            # weekly and final presentation PDFs
 └── user_helper_prototype/
     ├── app.py                # Streamlit permit-readiness prototype
@@ -87,7 +87,6 @@ data/AWS PTS Reviews/
 │   ├── output_1.parquet
 │   ├── ...
 │   └── output_33.parquet
-├── sql.sql                   # the query that produced the chunks
 └── query_explaination.txt    # plain-English description of the query
 ```
 
@@ -132,6 +131,8 @@ Put the data in `data/` first (see Data access). Figure CSVs under `figures/` ar
 | 7 | `notebooks/basic_eda.ipynb` | EDA on 2025 approvals | `data/approvals_created_2025_datasd.csv` | nothing |
 | 8 | `notebooks/eda_summary.ipynb` | Short version of `basic_eda` | `data/approvals_created_2025_datasd.csv` | nothing |
 | 9 | `notebooks/comment_data.ipynb` | EDA on the legacy review comments (repetition, themes, who writes them) | `data/AWS PTS Reviews/issues_parquet/output_*.parquet` | `figures/comments_repeats.png`, `comments_top_repeated.png`, `comments_themes.png`, `comments_who_writes.png` |
+
+> **Memory:** `comment_data.ipynb` loads all 33 chunks (about 16.5 million comments) by default, which needs a lot of RAM. For a quick test, lower `N_FILES` in its setup cell (for example `N_FILES = 3`).
 
 Only `01_reviews_target.ipynb` feeds the app. Apart from the filter notebook going first, the notebooks do not depend on each other.
 
