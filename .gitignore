@@ -8,4 +8,3 @@ data/*
 __pycache__/
 .ipynb_checkpoints/
 *.nbconvert.ipynb
-/notebooks/adu_figures.ipynb
